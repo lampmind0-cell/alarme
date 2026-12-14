@@ -5,6 +5,10 @@
 <title>LampMind Alarme</title>
 <meta name="claude:search" content="Aplicação de alarme para telemóvel da LampMind. Cada alarme é personalizado por profissão ou atividade, com voz, som sintetizado e imagem animada, como descarga atmosférica para engenheiro eléctrico ou motor para mecânico. Visual escuro com azul e amarelo.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <style>
 :root{color-scheme:dark;--bg:#05070d;--card:#0e1422;--line:#1e2a44;--tx:#f2f5fb;--mu:#8a97b3;--bl:#1e7bff;--ye:#ffc400;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -166,6 +170,7 @@ setInterval(function(){
  var key=d.toDateString()+hm;if(key===last||ringing)return;
  for(var i=0;i<A.length;i++){var a=A[i];if(a.on&&a.t===hm&&(!a.d.length||a.d.indexOf(d.getDay())>-1)){last=key;if(!a.d.length){a.on=false;if(a.tmp)A.splice(i,1);save();render()}ring(a);break}}
 },1000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 load();render();
 </script>
 </body>
